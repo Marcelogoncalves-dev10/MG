@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
+  <title>MG SENSI | Gerador de Sensibilidade</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="brand">
+      <p class="eyebrow">GERADOR DE CONFIGURAÇÃO</p>
+      <h1>MG <span>SENSI</span></h1>
+      <div class="title-line" aria-hidden="true"></div>
+      <p class="subtitle">Sua sensibilidade começa aqui.</p>
+    </header>
+
+    <section class="panel" aria-label="Gerar sensibilidade">
+      <form id="sensi-form">
+        <label for="phone-model">Qual é o modelo do seu celular?</label>
+        <input
+          id="phone-model"
+          name="phone-model"
+          type="text"
+          placeholder="Ex.: Galaxy A15, Redmi Note 13"
+          autocomplete="off"
+          spellcheck="false"
+          required
+        >
+
+        <label class="checkbox-row" for="include-dpi">
+          <input id="include-dpi" name="include-dpi" type="checkbox">
+          <span class="custom-check" aria-hidden="true"></span>
+          <span>Incluir DPI</span>
+        </label>
+
+        <button id="generate-button" type="submit">GERAR SENSIBILIDADE <span aria-hidden="true">↗</span></button>
+      </form>
+
+      <section id="loading" class="loading hidden" aria-live="polite" aria-hidden="true">
+        <div class="crosshair" aria-hidden="true"><span></span></div>
+        <p id="loading-message">Lendo o modelo do celular</p>
+        <div class="loading-track"><span></span></div>
+      </section>
+
+      <section id="result" class="result hidden" aria-live="polite">
+        <div class="result-heading">
+          <p class="eyebrow">CONFIGURAÇÃO GERADA PARA</p>
+          <h2 id="result-model"></h2>
+        </div>
+        <div id="profile-warning" class="notice warning hidden"></div>
+
+        <div class="values-grid">
+          <article class="value-card"><span>GERAL</span><strong id="general-value"></strong></article>
+          <article class="value-card"><span>AWM</span><strong id="awm-value"></strong></article>
+          <article class="value-card"><span>OLHADINHA</span><strong id="look-value"></strong></article>
+          <article class="value-card"><span>BOTÃO DE TIRO</span><strong id="fire-value"></strong></article>
+          <article class="value-card"><span>PONTO VERMELHO</span><strong id="red-dot-value"></strong></article>
+          <article class="value-card"><span>MIRA 2X</span><strong id="scope-2x-value"></strong></article>
+          <article class="value-card"><span>MIRA 4X</span><strong id="scope-4x-value"></strong></article>
+          <article id="dpi-card" class="value-card dpi-card hidden"><span id="dpi-label">DPI (MENOR LARGURA)</span><strong id="dpi-value"></strong></article>
+        </div>
+
+        <div id="dpi-note" class="notice hidden"></div>
+        <p class="training-note"><strong>IMPORTANTE:</strong> Teste no Campo de Treinamento. Se a mira passar da cabeça, diminua de 5 em 5; se ficar no peito, aumente.</p>
+        <button id="reset-button" class="secondary-button" type="button">GERAR OUTRA</button>
+      </section>
+    </section>
+    <footer>MG SENSI <span>•</span> AJUSTE SUA JOGABILIDADE</footer>
+  </main>
+</body>
+</html>

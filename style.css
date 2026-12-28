@@ -1,0 +1,389 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  --red: #e50914;
+  --panel: #140204;
+  --muted: #a9a0a1;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  padding: 28px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #000;
+  color: #fff;
+  font-family: "Chakra Petch", sans-serif;
+}
+
+.app {
+  width: 100%;
+  max-width: 440px;
+}
+
+.brand {
+  text-align: center;
+  margin-bottom: 26px;
+}
+
+.eyebrow {
+  margin: 0 0 7px;
+  color: #a99b9d;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 3px;
+}
+
+h1 {
+  margin: 0;
+  font-size: clamp(43px, 12vw, 58px);
+  line-height: 1;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+h1 span {
+  color: var(--red);
+}
+
+.title-line {
+  width: 72px;
+  height: 3px;
+  margin: 13px auto 10px;
+  background: var(--red);
+  box-shadow: 0 0 14px #e5091466;
+}
+
+.subtitle {
+  margin: 0;
+  color: #b8adae;
+  font-size: 13px;
+}
+
+.panel {
+  padding: 25px 22px;
+  border: 1px solid #481016;
+  border-radius: 13px;
+  background: linear-gradient(145deg, #140204, #090102 75%);
+  box-shadow: 0 18px 55px #e509140d, 0 0 0 1px #e5091408 inset;
+}
+
+form > label:first-child {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+input[type="text"] {
+  width: 100%;
+  min-height: 49px;
+  padding: 0 14px;
+  border: 1px solid #4b171d;
+  border-radius: 7px;
+  outline: none;
+  background: #080304;
+  color: #fff;
+  font: inherit;
+  font-size: 14px;
+  transition: border-color .2s, box-shadow .2s;
+}
+
+input[type="text"]::placeholder {
+  color: #756b6d;
+}
+
+input[type="text"]:focus {
+  border-color: var(--red);
+  box-shadow: 0 0 0 3px #e509141c;
+}
+
+.checkbox-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0 21px;
+  color: #e8e1e2;
+  font-size: 13px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.checkbox-row input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.custom-check {
+  width: 18px;
+  height: 18px;
+  border: 1px solid #733039;
+  border-radius: 4px;
+  background: #080304;
+}
+
+.checkbox-row input:checked + .custom-check {
+  border-color: var(--red);
+  background: var(--red);
+  box-shadow: 0 0 10px #e5091440;
+}
+
+.checkbox-row input:checked + .custom-check::after {
+  content: "✓";
+  display: block;
+  color: white;
+  text-align: center;
+  line-height: 16px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.checkbox-row input:focus-visible + .custom-check {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+button {
+  width: 100%;
+  min-height: 50px;
+  border: 0;
+  border-radius: 7px;
+  background: var(--red);
+  color: white;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: transform .15s, filter .15s, opacity .15s;
+}
+
+button:hover:not(:disabled) {
+  filter: brightness(1.13);
+  transform: translateY(-1px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+button:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+button span {
+  margin-left: 8px;
+  font-size: 17px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.loading {
+  padding: 28px 0 5px;
+  text-align: center;
+}
+
+.crosshair {
+  position: relative;
+  width: 62px;
+  height: 62px;
+  margin: 0 auto 18px;
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  box-shadow: 0 0 18px #e5091455, inset 0 0 14px #e5091422;
+  animation: aim-spin 1.1s linear infinite;
+}
+
+.crosshair::before,
+.crosshair::after,
+.crosshair span::before,
+.crosshair span::after {
+  content: "";
+  position: absolute;
+  display: block;
+  background: var(--red);
+}
+
+.crosshair::before {
+  width: 2px;
+  height: 76px;
+  top: -9px;
+  left: 28px;
+}
+
+.crosshair::after {
+  width: 76px;
+  height: 2px;
+  top: 28px;
+  left: -9px;
+}
+
+.crosshair span::before {
+  width: 10px;
+  height: 10px;
+  top: 24px;
+  left: 24px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: var(--red);
+  z-index: 1;
+}
+
+#loading-message {
+  min-height: 22px;
+  margin: 0 0 17px;
+  color: #f3e9ea;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.loading-track {
+  height: 3px;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #3b1116;
+}
+
+.loading-track span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--red);
+  animation: loading-progress 2.7s ease-in-out forwards;
+}
+
+@keyframes aim-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes loading-progress {
+  from { width: 0; }
+  to { width: 100%; }
+}
+
+.result {
+  padding-top: 23px;
+}
+
+.result-heading {
+  margin-bottom: 17px;
+}
+
+.result-heading h2 {
+  margin: 4px 0 0;
+  color: white;
+  font-size: 23px;
+  overflow-wrap: anywhere;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 9px;
+}
+
+.value-card {
+  min-height: 76px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 7px;
+  border: 1px solid #4b171d;
+  border-radius: 7px;
+  background: #080304;
+}
+
+.value-card span {
+  color: #b7a9ab;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .7px;
+}
+
+.value-card strong {
+  color: #fff;
+  font-size: 25px;
+  line-height: 1;
+  font-weight: 700;
+}
+
+.dpi-card {
+  border-color: #9a202a;
+  background: #1b0508;
+}
+
+.notice {
+  margin-top: 13px;
+  padding: 11px 12px;
+  border-left: 3px solid var(--red);
+  border-radius: 4px;
+  background: #20070a;
+  color: #e9dfe0;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.warning {
+  margin: 0 0 13px;
+}
+
+.training-note {
+  margin: 17px 0;
+  color: #c9bfc0;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.training-note strong {
+  color: var(--red);
+}
+
+.secondary-button {
+  min-height: 43px;
+  border: 1px solid #6b1b24;
+  background: transparent;
+  color: #f2dfe1;
+  font-size: 11px;
+}
+
+footer {
+  margin-top: 19px;
+  color: #6f6466;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+footer span {
+  padding: 0 5px;
+  color: var(--red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 360px) {
+  .panel { padding: 21px 16px; }
+  .value-card { padding: 10px; }
+  .value-card span { font-size: 9px; }
+}
